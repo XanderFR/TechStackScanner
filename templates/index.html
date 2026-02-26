@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Tech Stack Scanner</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <script>
+    // This function runs when someone clicks:
+    // "Load Top YouTube Courses"
+    function loadCourses(techName) {
+
+        // Find the HTML area where we will show the courses.
+        // Each technology has its own container like:
+        // id="courses-Python"
+        const container = document.getElementById("courses-" + techName);
+
+        // While we are waiting for the server,
+        // show a message so the user knows something is happening.
+        container.innerHTML = "<div class='text-gray-500'>Loading courses...</div>";
+
+        // Now we ask our Flask server for course data.
+        // We send a request to:
+        // /get_courses/Python (or whatever tech name is)
+        fetch("/get_courses/" + encodeURIComponent(techName))
+
+            // When the server sends back a response...
+            .then(response => response.json())
+            // This converts the response into usable JavaScript data (JSON).
+
+            .then(data => {
+                // Now we have the list of courses.
+
+                // First, clear the "Loading..." message.
+                container.innerHTML = "";
+
+                // If no courses were found...
+                if (data.length === 0) {
+                    container.innerHTML =
+                        "<div class='text-red-500'>No courses found.</div>";
+                    return; // Stop here.
+                }
+
+                // For each course in the list...
+                data.forEach(course => {
+
+                    // Add a clickable link to the page.
+                    // course.url is the YouTube link
+                    // course.title is the video title
+
+                    container.innerHTML += `
+                        <div class="mb-2">
+                            <a href="${course.url}"
+                               target="_blank"
+                               class="text-blue-600 hover:underline">
+                               ${course.title}
+                            </a>
+                        </div>
+                    `;
+                });
+            });
+    }
+</script>
+</head>
+<body class="bg-gray-100 min-h-screen p-8">
+
+<div class="max-w-4xl mx-auto bg-white shadow-lg rounded-xl p-8">
+
+    <h1 class="text-3xl font-bold mb-4 text-gray-800">
+        Tech Stack Scanner
+    </h1>
+
+    <!-- Product Description -->
+    <div class="mb-6 text-gray-600 leading-relaxed text-lg">
+        <p>
+            Tech Stack Scanner helps job-seekers instantly identify the technologies
+            mentioned in any job description. Simply paste a posting from LinkedIn
+            or Indeed, and the app automatically detects tools like Python, Flask,
+            React, Unreal Engine, and more. It then generates curated learning links —
+            including Google, Wikipedia, YouTube courses, Udemy, Coursera, and edX —
+            so you can quickly understand each technology and start building the
+            skills employers are looking for.
+        </p>
+    </div>
+
+    <form method="POST" class="mb-8">
+        <textarea name="job_description"
+            rows="8"
+            class="w-full border rounded-lg p-4 focus:outline-none focus:ring-2 focus:ring-blue-500"
+            placeholder="Paste job description here..."></textarea>
+
+        <button type="submit"
+            class="mt-4 bg-blue-600 text-white px-6 py-2 rounded-lg hover:bg-blue-700 transition">
+            Analyze
+        </button>
+    </form>
+
+    {% if tech_results %}
+        <h2 class="text-2xl font-semibold mb-4 text-gray-700">
+            Detected Technologies
+        </h2>
+
+        {% for category, techs in tech_results.items() %}
+            <div class="mb-6">
+                <h3 class="text-xl font-bold text-gray-600 mb-2">
+                    {{ category }}
+                </h3>
+
+                {% for tech in techs %}
+                    <div class="bg-gray-50 p-4 rounded-lg shadow-sm mb-4">
+                        <div class="text-lg font-semibold text-gray-800">
+                            {{ tech.name }}
+                        </div>
+
+                        <div class="flex flex-wrap gap-3 mt-2 text-sm">
+
+                            <a href="{{ tech.links.google }}" target="_blank"
+                               class="text-blue-600 hover:underline">Google</a>
+
+                            <a href="{{ tech.links.wikipedia }}" target="_blank"
+                               class="text-blue-600 hover:underline">Wikipedia</a>
+
+                            <a href="{{ tech.links.youtube_search }}" target="_blank"
+                               class="text-blue-600 hover:underline">YouTube Search</a>
+
+                            <a href="{{ tech.links.coursera }}" target="_blank"
+                               class="text-blue-600 hover:underline">Coursera</a>
+
+                            <a href="{{ tech.links.udemy }}" target="_blank"
+                               class="text-blue-600 hover:underline">Udemy</a>
+
+                            <a href="{{ tech.links.edx }}" target="_blank"
+                               class="text-blue-600 hover:underline">edX</a>
+
+                            <button onclick="loadCourses('{{ tech.name }}')"
+                                class="bg-green-600 text-white px-3 py-1 rounded hover:bg-green-700 transition">
+                                Load Top YouTube Courses
+                            </button>
+                        </div>
+
+                        <div id="courses-{{ tech.name }}" class="mt-3 ml-2"></div>
+                    </div>
+                {% endfor %}
+            </div>
+        {% endfor %}
+    {% endif %}
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,101 @@
+🧠 Let’s Explain What’s Happening Conceptually
+
+Think of this like a conversation:
+
+👤 User:
+
+Clicks “Load Top YouTube Courses”
+
+🌐 Browser (JavaScript):
+
+“Hey Flask server, give me courses for Python.”
+
+🐍 Flask:
+
+“Okay, here are 5 courses in JSON format.”
+
+🌐 Browser:
+
+“Thanks! I’ll now update the page without reloading.”
+
+That’s called AJAX (fetching data without refreshing the page).
+
+🧠 What Is fetch() Really Doing?
+
+This line:
+
+fetch("/get_courses/" + encodeURIComponent(techName))
+
+Means:
+
+Send a GET request
+
+To the Flask route /get_courses/<tech>
+
+Wait for the answer
+
+Don’t reload the page
+
+🧠 What Is .then()?
+
+.then() means:
+
+“When this finishes, do this next.”
+
+So:
+
+1-Wait for server response
+
+2-Turn response into JSON
+
+3-Then update the page
+
+It’s like saying:
+
+“When the pizza arrives, open the box.”
+
+🧠 What Is innerHTML?
+
+innerHTML means:
+
+“Change what’s inside this box on the webpage.”
+
+So when we do:
+
+container.innerHTML = "Loading..."
+
+We are replacing everything inside that section.
+
+When we do:
+
+container.innerHTML += ...
+
+We are adding more content instead of replacing it.
+
+🧠 Why Use encodeURIComponent()?
+
+If tech name is:
+
+C++
+
+The + characters can break URLs.
+
+So we encode it safely before sending it to Flask.
+
+🧠 Big Picture Summary
+
+Your JavaScript:
+
+1-Waits for a button click
+
+2-Shows loading message
+
+3-Calls Flask silently
+
+4-Gets JSON back
+
+5-Dynamically updates part of the page
+
+6-Never reloads the whole page
+
+That’s modern web behavior.
