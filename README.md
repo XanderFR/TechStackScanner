@@ -2,7 +2,7 @@
 
 A web application designed to help job-seekers quickly identify technologies in job descriptions and find curated learning resources. The app provides an interactive platform for discovering and learning technologies in demand.
 
-**Original idea and design:** Alexander Dave Flores Respicio
+**Original idea and design:** Alexander Dave Flores Respicio  
 **Code assistance:** ChatGPT
 
 ## Key Features
