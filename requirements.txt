@@ -1,0 +1,7 @@
+flask
+langchain-google-genai
+langchain-ollama
+langchain-core
+yt-dlp
+reportlab
+python-dotenv

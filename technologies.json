@@ -24,7 +24,8 @@
     "Julia": { "aliases": [] },
     "Elm": { "aliases": [] },
     "Crystal": { "aliases": [] },
-    "Nim": { "aliases": [] }
+    "Nim": { "aliases": [] },
+    "Zig": { "aliases": [] }
   },
 
   "Frontend": {
@@ -34,14 +35,16 @@
     "Less": { "aliases": [] },
     "React": { "aliases": ["react.js", "reactjs"] },
     "Next.js": { "aliases": ["nextjs"] },
+    "Remix": { "aliases": [] },
     "Angular": { "aliases": [] },
     "Vue": { "aliases": ["vue.js"] },
     "Nuxt.js": { "aliases": ["nuxt"] },
-    "Svelte": { "aliases": [] },
+    "Svelte": { "aliases": ["sveltekit"] },
     "Redux": { "aliases": [] },
     "Zustand": { "aliases": [] },
     "Bootstrap": { "aliases": [] },
     "Tailwind CSS": { "aliases": ["tailwind"] },
+    "shadcn/ui": { "aliases": ["shadcn"] },
     "Material UI": { "aliases": ["mui"] },
     "Chakra UI": { "aliases": [] },
     "Ant Design": { "aliases": ["antd"] },
@@ -56,16 +59,18 @@
     "Three.js": { "aliases": ["threejs"] },
     "Babylon.js": { "aliases": ["babylonjs"] },
     "Alpine.js": { "aliases": [] },
-    "NextAuth": { "aliases": [] }
+    "NextAuth": { "aliases": ["auth.js"] }
   },
 
-  "Backend Frameworks": {
+  "Backend Frameworks & ORMs": {
     "Flask": { "aliases": [] },
     "Django": { "aliases": [] },
     "FastAPI": { "aliases": [] },
     "Node.js": { "aliases": ["node"] },
     "Express": { "aliases": ["express.js"] },
     "NestJS": { "aliases": ["nestjs"] },
+    "Hono": { "aliases": [] },
+    "tRPC": { "aliases": ["trpc"] },
     "Spring": { "aliases": ["spring framework"] },
     "Spring Boot": { "aliases": [] },
     "ASP.NET": { "aliases": ["asp.net core", "dotnet", ".net"] },
@@ -78,13 +83,18 @@
     "Koa": { "aliases": [] },
     "Hapi": { "aliases": [] },
     "Deno": { "aliases": [] },
+    "Bun": { "aliases": [] },
     "Fastify": { "aliases": [] },
+    "Prisma": { "aliases": ["prisma orm"] },
+    "Drizzle ORM": { "aliases": ["drizzle"] },
+    "TypeORM": { "aliases": [] },
+    "SQLAlchemy": { "aliases": [] },
     "Serverless Framework": { "aliases": ["serverless"] },
     "Vercel Functions": { "aliases": ["vercel"] },
     "Netlify Functions": { "aliases": ["netlify"] }
   },
 
-  "Databases": {
+  "Databases & Vector Search": {
     "PostgreSQL": { "aliases": ["postgres"] },
     "MySQL": { "aliases": [] },
     "Microsoft SQL Server": { "aliases": ["sql server", "mssql"] },
@@ -92,6 +102,12 @@
     "Oracle Database": { "aliases": ["oracle db", "oracle"] },
     "MongoDB": { "aliases": ["mongo"] },
     "Redis": { "aliases": [] },
+    "Pinecone": { "aliases": [] },
+    "Qdrant": { "aliases": [] },
+    "ChromaDB": { "aliases": ["chroma"] },
+    "Weaviate": { "aliases": [] },
+    "Milvus": { "aliases": [] },
+    "pgvector": { "aliases": [] },
     "Cassandra": { "aliases": [] },
     "DynamoDB": { "aliases": [] },
     "Firebase": { "aliases": ["firebase firestore", "firestore"] },
@@ -102,10 +118,8 @@
     "BigQuery": { "aliases": ["google bigquery"] },
     "Redshift": { "aliases": ["amazon redshift"] },
     "MariaDB": { "aliases": [] },
-    "Dask": { "aliases": [] },
-    "Vaex": { "aliases": [] },
-    "Presto": { "aliases": [] },
-    "Trino": { "aliases": [] },
+    "Supabase": { "aliases": [] },
+    "PlanetScale": { "aliases": [] },
     "DuckDB": { "aliases": [] },
     "TimescaleDB": { "aliases": [] }
   },
@@ -144,38 +158,41 @@
     "Cloudflare": { "aliases": [] }
   },
 
-  "Machine Learning / Data": {
+  "Machine Learning & AI": {
     "PyTorch": { "aliases": ["pytorch"] },
     "TensorFlow": { "aliases": ["tensorflow"] },
     "Keras": { "aliases": [] },
     "Scikit-learn": { "aliases": ["sklearn"] },
     "XGBoost": { "aliases": ["xgboost"] },
     "LightGBM": { "aliases": ["light gbm"] },
-    "CatBoost": { "aliases": ["cat boost"] },
     "Pandas": { "aliases": [] },
     "NumPy": { "aliases": ["numpy"] },
     "SciPy": { "aliases": ["scipy"] },
-    "Statsmodels": { "aliases": [] },
     "Apache Spark": { "aliases": ["spark"] },
     "Hadoop": { "aliases": [] },
     "Databricks": { "aliases": [] },
+    "dbt": { "aliases": ["data build tool"] },
+    "Dagster": { "aliases": [] },
+    "Prefect": { "aliases": [] },
+    "Airflow": { "aliases": ["apache airflow"] },
     "Hugging Face": { "aliases": ["huggingface", "transformers"] },
     "OpenCV": { "aliases": ["opencv"] },
     "MLflow": { "aliases": ["ml flow"] },
     "Kubeflow": { "aliases": [] },
-    "Airflow": { "aliases": ["apache airflow"] },
     "Tableau": { "aliases": [] },
     "Power BI": { "aliases": ["powerbi"] },
     "Looker": { "aliases": [] },
     "LangChain": { "aliases": [] },
+    "LlamaIndex": { "aliases": [] },
+    "LangGraph": { "aliases": [] },
+    "CrewAI": { "aliases": [] },
+    "AutoGen": { "aliases": [] },
     "OpenAI API": { "aliases": ["chatgpt", "gpt api"] },
-    "Diffusers": { "aliases": [] },
-    "PyCaret": { "aliases": [] },
+    "Anthropic API": { "aliases": ["claude api", "claude"] },
+    "Cohere API": { "aliases": [] },
     "Optuna": { "aliases": [] },
     "ONNX": { "aliases": [] },
-    "TensorRT": { "aliases": [] },
-    "Cohere API": { "aliases": [] },
-    "Anthropic API": { "aliases": [] }
+    "TensorRT": { "aliases": [] }
   },
 
   "Testing & QA": {
@@ -198,22 +215,19 @@
     "SonarQube": { "aliases": ["sonarqube"] }
   },
 
-  "Version Control & Collaboration": {
+  "Version Control & AI Tools": {
     "Git": { "aliases": [] },
     "GitHub": { "aliases": [] },
     "GitLab": { "aliases": [] },
     "Bitbucket": { "aliases": [] },
-    "Mercurial": { "aliases": ["hg"] },
-    "Subversion": { "aliases": ["svn"] },
     "Jira": { "aliases": [] },
     "Confluence": { "aliases": [] },
-    "Trello": { "aliases": [] },
-    "Asana": { "aliases": [] },
     "Slack": { "aliases": [] },
     "Microsoft Teams": { "aliases": ["ms teams", "teams"] },
     "GitHub Copilot": { "aliases": ["copilot"] },
+    "Cursor": { "aliases": ["cursor ide"] },
+    "v0": { "aliases": ["v0.dev"] },
     "Linear": { "aliases": [] },
-    "ClickUp": { "aliases": [] },
     "Notion": { "aliases": [] }
   },
 
@@ -227,7 +241,6 @@
     "Windows": { "aliases": [] },
     "macOS": { "aliases": ["mac os", "osx"] },
     "FreeBSD": { "aliases": [] },
-    "OpenBSD": { "aliases": [] },
     "Android": { "aliases": [] },
     "iOS": { "aliases": [] }
   },
@@ -239,20 +252,15 @@
     "Nmap": { "aliases": [] },
     "OWASP": { "aliases": [] },
     "Kali Linux": { "aliases": ["kali"] },
-    "Snort": { "aliases": [] },
     "Splunk": { "aliases": [] },
-    "Elastic Security": { "aliases": ["elastic security", "elk security"] },
     "OAuth": { "aliases": [] },
     "JWT": { "aliases": ["json web token"] },
     "SAML": { "aliases": [] },
     "HashiCorp Vault": { "aliases": ["vault"] },
     "Okta": { "aliases": [] },
     "Auth0": { "aliases": [] },
-    "SonarQube": { "aliases": ["sonarqube"] },
-    "Checkmarx": { "aliases": [] },
     "Snyk": { "aliases": [] },
-    "Trivy": { "aliases": [] },
-    "Checkov": { "aliases": [] }
+    "Trivy": { "aliases": [] }
   },
 
   "Game Development": {
@@ -261,11 +269,6 @@
     "Godot": { "aliases": [] },
     "CryEngine": { "aliases": ["cry engine"] },
     "GameMaker Studio": { "aliases": ["gamemaker"] },
-    "Cocos2d": { "aliases": ["cocos2d-x"] },
-    "Construct": { "aliases": [] },
-    "LibGDX": { "aliases": [] },
-    "Blender": { "aliases": [] },
-    "Babylon.js": { "aliases": ["babylonjs"] },
-    "PlayCanvas": { "aliases": [] }
+    "Blender": { "aliases": [] }
   }
 }
